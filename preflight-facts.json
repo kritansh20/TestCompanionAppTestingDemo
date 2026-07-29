@@ -1,0 +1,10 @@
+{
+  "facts": {
+    "flowProfile": "api",
+    "framework": "webdriverio+mocha",
+    "authMechanism": "none",
+    "runCommand": "npx wdio run wdio.conf.js --spec test/specs/BStackDemo/login.test.js",
+    "preflightStatus": "FAILED",
+    "failureReason": "BROWSERSTACK_USERNAME and BROWSERSTACK_ACCESS_KEY are not set in the environment. BrowserStack App Automate rejects unauthenticated connections; no live session could be established and GREEN cannot be confirmed."
+  }
+}

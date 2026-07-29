@@ -9,7 +9,7 @@ platforms:
   - platformName: android
     deviceName: Samsung Galaxy S23
     platformVersion: "13.0"
-    app: bs://f23db8401da50482dfed3ff41a5608e69c1ab629
+    app: bs://74351edfc627426a69828aca9acd957d3509984b
 
 framework: mocha
 browserstackAutomation: true
