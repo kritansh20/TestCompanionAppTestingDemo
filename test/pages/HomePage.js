@@ -2,7 +2,7 @@ class HomePage {
   // Selectors
   get selectors() {
     return {
-      searchField: 'android=new UiSelector().text("Search products...")',
+      searchField: 'android=new UiSelector().className("android.widget.EditText")',
       productCount: 'android=new UiSelector().textContains("Product(s) found")',
       productsTab: 'android=new UiSelector().description("Products tab")',
       cartTab: 'android=new UiSelector().description("Shopping cart tab")',
