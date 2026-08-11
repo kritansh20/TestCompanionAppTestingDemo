@@ -21,7 +21,7 @@ exports.config = {
       platformName: 'Android',
       'appium:deviceName': 'Samsung Galaxy S23',
       'appium:platformVersion': '13.0',
-      'appium:app': 'bs://f23db8401da50482dfed3ff41a5608e69c1ab629',
+      'appium:app': 'bs://b43c923d4a9f5c63ac14b057cd5994b08c0e2659',
       'appium:automationName': 'UiAutomator2',
       'bstack:options': {
         projectName: 'Test Companion App Testing',
