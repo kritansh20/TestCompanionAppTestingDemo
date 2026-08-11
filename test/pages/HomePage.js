@@ -7,7 +7,12 @@ class HomePage {
       productsTab: 'android=new UiSelector().description("Products tab")',
       cartTab: 'android=new UiSelector().description("Shopping cart tab")',
       profileTab: 'android=new UiSelector().description("User profile tab")',
-      ordersTab: 'android=new UiSelector().description("Orders history tab")'
+      ordersTab: 'android=new UiSelector().description("Orders history tab")',
+      filterAll: '~All',
+      filterApple: '~Apple',
+      filterSamsung: '~Samsung',
+      filterGoogle: '~Google',
+      filterOnePlus: '~OnePlus',
     };
   }
 
@@ -43,7 +48,7 @@ class HomePage {
   }
 
   async getAddToCartButton(productName) {
-    const selector = `android=new UiSelector().descriptionContains("${productName}, Apple").childSelector(new UiSelector().clickable(true).className("android.view.ViewGroup"))`;
+    const selector = `android=new UiSelector().descriptionContains("${productName},").childSelector(new UiSelector().clickable(true).className("android.view.ViewGroup"))`;
     const element = await $(selector);
     await element.waitForDisplayed({ timeout: 10000 });
     return element;
@@ -142,6 +147,23 @@ class HomePage {
       throw new Error(`Expected product count "${expectedText}" but got "${countText}"`);
     }
     return true;
+  }
+  // Filter methods
+  async getFilterTab(brand) {
+    const element = await $(this.selectors[`filter${brand}`]);
+    await element.waitForDisplayed({ timeout: 10000 });
+    return element;
+  }
+
+  async clickFilter(brand) {
+    const filterTab = await this.getFilterTab(brand);
+    await filterTab.click();
+  }
+
+  async clickFilterAll() {
+    const filterTab = await $(this.selectors.filterAll);
+    await filterTab.waitForDisplayed({ timeout: 10000 });
+    await filterTab.click();
   }
 }
 
