@@ -52,8 +52,9 @@ class FilterPage {
   async openFilterPanel() {
     const filterBtn = await this.getFilterSortButton();
     await filterBtn.click();
-    // Wait for filter panel to appear
-    await browser.pause(1000);
+    // Wait for filter panel to appear by waiting for Apply button
+    const applyBtn = await $(this.selectors.applyFilterButton);
+    await applyBtn.waitForDisplayed({ timeout: 10000 });
   }
 
   async selectCategory(categoryName) {
@@ -73,13 +74,17 @@ class FilterPage {
   async applyFilter() {
     const applyBtn = await this.getApplyFilterButton();
     await applyBtn.click();
-    await browser.pause(1500);
+    // Wait for filter panel to close — product count becomes visible again
+    const productCount = await $(this.selectors.productCount);
+    await productCount.waitForDisplayed({ timeout: 10000 });
   }
 
   async resetFilter() {
     const resetBtn = await this.getResetFilterButton();
     await resetBtn.click();
-    await browser.pause(1500);
+    // Wait for filter panel to close — product count becomes visible again
+    const productCount = await $(this.selectors.productCount);
+    await productCount.waitForDisplayed({ timeout: 10000 });
   }
 
   async getProductCountText() {
